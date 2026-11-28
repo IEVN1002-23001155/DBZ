@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1795826329402,
+  "timestamp": 1795828411472,
   "index": "/DBZ/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "/DBZ/favicon.ico",
         "/DBZ/index.html",
-        "/DBZ/main-YAAGIFXM.js",
+        "/DBZ/main-JQHWABMP.js",
         "/DBZ/manifest.webmanifest",
         "/DBZ/styles-5INURTSO.css"
       ],
@@ -64,8 +64,8 @@
     "/DBZ/icons/icon-512x512.png": "1de182f76f7329dfa8f9fcdd1fdcdd695bea6a99",
     "/DBZ/icons/icon-72x72.png": "aa88a6096bd973be7f6d7a5489bfa6bc2463f8c4",
     "/DBZ/icons/icon-96x96.png": "7fb8f59c30ce2ff12c700321a0b39e14b3dc8f95",
-    "/DBZ/index.html": "3fe15bfd0d1f9ac7a4ef651c276175d1420ebf2d",
-    "/DBZ/main-YAAGIFXM.js": "0b4332d6c25414965a292c7839825193a8fce83e",
+    "/DBZ/index.html": "c3663622d329aac35f032b9696b34fb547b27d6e",
+    "/DBZ/main-JQHWABMP.js": "57e6ac255de633335b954519779997cbc7eb34a5",
     "/DBZ/manifest.webmanifest": "b3f234ca1d30832c610f17cff9fb1467144c78c6",
     "/DBZ/styles-5INURTSO.css": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
   },
