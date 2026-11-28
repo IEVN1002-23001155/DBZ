@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Dragonball } from '../../services/dragonball';
@@ -32,10 +32,44 @@ export class Personajes implements OnInit {
   filtroRaza: string = '';
   mostrarImagenes: boolean = true;
 
+  // Variables para el botón de instalación PWA
+  eventoInstalacion: any = null;
+  mostrarBotonInstalar: boolean = false;
+
   constructor(
     private dbService: Dragonball,
     private cdr: ChangeDetectorRef
   ) {}
+
+  // Captura el evento cuando el navegador detecta que la PWA es instalable
+  @HostListener('window:beforeinstallprompt', ['$event'])
+  onBeforeInstallPrompt(event: Event): void {
+    event.preventDefault();
+    this.eventoInstalacion = event;
+    this.mostrarBotonInstalar = true;
+    this.cdr.detectChanges();
+  }
+
+  // Oculta el botón automáticamente cuando termina de instalarse
+  @HostListener('window:appinstalled')
+  onAppInstalled(): void {
+    this.mostrarBotonInstalar = false;
+    this.eventoInstalacion = null;
+    this.cdr.detectChanges();
+  }
+
+  async instalarPwa(): Promise<void> {
+    if (!this.eventoInstalacion) {
+      return;
+    }
+    this.eventoInstalacion.prompt();
+    const resultado = await this.eventoInstalacion.userChoice;
+    if (resultado.outcome === 'accepted') {
+      this.mostrarBotonInstalar = false;
+    }
+    this.eventoInstalacion = null;
+    this.cdr.detectChanges();
+  }
 
   ngOnInit(): void {
     this.cargarTodos();
