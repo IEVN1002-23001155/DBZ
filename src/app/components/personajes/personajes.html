@@ -1,0 +1,98 @@
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <h2 class="h4 mb-0">Personajes de Dragon Ball</h2>
+      <span class="badge bg-warning text-dark fs-6">Total: {{ listaPersonajes.length }}</span>
+    </div>
+
+    <div class="card-body">
+      <!-- Barra de filtros y controles -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-5">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="filtroNombre"
+            (ngModelChange)="filtrarDesdeApi()"
+            placeholder="Buscar personaje por nombre..."
+          />
+        </div>
+
+        <div class="col-md-4">
+          <select
+            class="form-select"
+            [(ngModel)]="filtroRaza"
+            (ngModelChange)="filtrarDesdeApi()"
+          >
+            <option value="">Todas las razas</option>
+            @for (raza of razasDisponibles; track raza) {
+              <option [value]="raza">{{ raza }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-3 d-grid">
+          <button
+            type="button"
+            class="btn"
+            [ngClass]="mostrarImagenes ? 'btn-danger' : 'btn-primary'"
+            (click)="toggleImagenes()"
+          >
+            {{ mostrarImagenes ? 'Ocultar imágenes' : 'Mostrar imágenes' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla de personajes -->
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle text-center mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              @if (mostrarImagenes) {
+                <th>Imagen</th>
+              }
+              <th>Nombre</th>
+              <th>Raza</th>
+              <th>Género</th>
+              <th>Ki Base</th>
+              <th>Ki Máximo</th>
+              <th>Afiliación</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (personaje of listaPersonajes; track personaje.id) {
+              <tr>
+                <td class="fw-bold">{{ personaje.id }}</td>
+                @if (mostrarImagenes) {
+                  <td>
+                    <img
+                      [src]="personaje.image"
+                      [alt]="personaje.name"
+                      class="img-fluid"
+                      style="max-height: 85px; object-fit: contain;"
+                    />
+                  </td>
+                }
+                <td class="fw-semibold">{{ personaje.name }}</td>
+                <td>
+                  <span class="badge bg-warning text-dark">{{ personaje.race }}</span>
+                </td>
+                <td>{{ personaje.gender }}</td>
+                <td>{{ personaje.ki }}</td>
+                <td>{{ personaje.maxKi }}</td>
+                <td>{{ personaje.affiliation }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="mostrarImagenes ? 8 : 7" class="text-muted py-4">
+                  No se encontraron personajes en la API con esos criterios.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
