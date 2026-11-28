@@ -1,14 +1,14 @@
-<div class="container py-4">
+<div class="container-fluid container-md py-3 py-md-4">
   <div class="card shadow-sm">
-    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
-      <h2 class="h4 mb-0">Personajes de Dragon Ball</h2>
+    <div class="card-header bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <h1 class="h5 h4-md mb-0">Personajes de Dragon Ball</h1>
       <span class="badge bg-warning text-dark fs-6">Total: {{ listaPersonajes.length }}</span>
     </div>
 
-    <div class="card-body">
-      <!-- Barra de filtros y controles -->
-      <div class="row g-3 mb-4">
-        <div class="col-md-5">
+    <div class="card-body p-2 p-md-4">
+      <!-- Barra de filtros y controles responsiva -->
+      <div class="row g-2 g-md-3 mb-3 mb-md-4">
+        <div class="col-12 col-md-5">
           <input
             type="text"
             class="form-control"
@@ -18,7 +18,7 @@
           />
         </div>
 
-        <div class="col-md-4">
+        <div class="col-12 col-sm-6 col-md-4">
           <select
             class="form-select"
             [(ngModel)]="filtroRaza"
@@ -31,7 +31,7 @@
           </select>
         </div>
 
-        <div class="col-md-3 d-grid">
+        <div class="col-12 col-sm-6 col-md-3 d-grid">
           <button
             type="button"
             class="btn"
@@ -43,45 +43,44 @@
         </div>
       </div>
 
-      <!-- Tabla de personajes -->
+      <!-- Tabla responsiva -->
       <div class="table-responsive">
-        <table class="table table-striped table-hover table-bordered align-middle text-center mb-0">
+        <table class="table table-striped table-hover table-bordered align-middle text-center mb-0 tabla-dbz">
           <thead class="table-dark">
             <tr>
-              <th>ID</th>
+              <th class="d-none d-sm-table-cell">ID</th>
               @if (mostrarImagenes) {
                 <th>Imagen</th>
               }
               <th>Nombre</th>
               <th>Raza</th>
-              <th>Género</th>
-              <th>Ki Base</th>
+              <th class="d-none d-lg-table-cell">Género</th>
+              <th class="d-none d-md-table-cell">Ki Base</th>
               <th>Ki Máximo</th>
-              <th>Afiliación</th>
+              <th class="d-none d-lg-table-cell">Afiliación</th>
             </tr>
           </thead>
           <tbody>
             @for (personaje of listaPersonajes; track personaje.id) {
               <tr>
-                <td class="fw-bold">{{ personaje.id }}</td>
+                <td class="fw-bold d-none d-sm-table-cell">{{ personaje.id }}</td>
                 @if (mostrarImagenes) {
                   <td>
                     <img
                       [src]="personaje.image"
                       [alt]="personaje.name"
-                      class="img-fluid"
-                      style="max-height: 85px; object-fit: contain;"
+                      class="img-fluid img-personaje"
                     />
                   </td>
                 }
                 <td class="fw-semibold">{{ personaje.name }}</td>
                 <td>
-                  <span class="badge bg-warning text-dark">{{ personaje.race }}</span>
+                  <span class="badge bg-warning text-dark text-wrap">{{ personaje.race }}</span>
                 </td>
-                <td>{{ personaje.gender }}</td>
-                <td>{{ personaje.ki }}</td>
+                <td class="d-none d-lg-table-cell">{{ personaje.gender }}</td>
+                <td class="d-none d-md-table-cell">{{ personaje.ki }}</td>
                 <td>{{ personaje.maxKi }}</td>
-                <td>{{ personaje.affiliation }}</td>
+                <td class="d-none d-lg-table-cell">{{ personaje.affiliation }}</td>
               </tr>
             } @empty {
               <tr>
